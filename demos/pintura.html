@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CorViva Pinturas (demonstração)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/style.css" rel="stylesheet" />
+  <style>
+    :root {
+      --tinta: #1f2937; --suave: #6b7280; --verde: #0e9f6e; --verde-esc: #057a55; --fundo: #fffdf8;
+      --chat--color-primary: #0e9f6e;
+      --chat--color-primary-shade-50: #0b8f63;
+      --chat--color-primary-shade-100: #057a55;
+      --chat--header--background: #1f2937;
+      --chat--toggle--background: #0e9f6e;
+      --chat--toggle--hover--background: #0b8f63;
+      --chat--toggle--active--background: #057a55;
+      --chat--message--user--background: #0e9f6e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Poppins, system-ui, Arial, sans-serif; color: var(--tinta); background: var(--fundo); }
+    header { max-width: 1100px; margin: 0 auto; padding: 18px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .marca { font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+    .pincel { display: inline-flex; gap: 3px; }
+    .pincel b { width: 9px; height: 26px; border-radius: 5px; }
+    .tel { color: var(--suave); font-size: .9rem; }
+    .hero { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; margin: 0 0 16px; font-weight: 800; }
+    .hero h1 span { background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6, #0e9f6e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--suave); font-size: 1.05rem; line-height: 1.6; margin: 0 0 24px; max-width: 480px; }
+    .btn { border: 0; cursor: pointer; background: var(--verde); color: #fff; padding: 15px 26px; border-radius: 12px; font: 700 1rem Poppins, sans-serif; box-shadow: 0 8px 22px rgba(14,159,110,.3); }
+    .btn:hover { background: var(--verde-esc); }
+    .paleta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .paleta div { aspect-ratio: 1; border-radius: 18px; display: flex; align-items: flex-end; padding: 12px; color: #fff; font-weight: 600; font-size: .85rem; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+    .precos { max-width: 1100px; margin: 0 auto; padding: 16px 16px 90px; }
+    .precos h2 { font-size: 1.6rem; margin: 0 0 6px; }
+    .precos > p { color: var(--suave); margin: 0 0 20px; }
+    .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .item { background: #fff; border: 1px solid #ece7dc; border-radius: 16px; padding: 18px; }
+    .item b { display: block; margin-bottom: 4px; }
+    .item span { color: var(--verde-esc); font-weight: 700; }
+    .aviso { position: fixed; left: 16px; bottom: 16px; background: var(--tinta); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: .8rem; max-width: 60%; z-index: 5; }
+    @media (max-width: 760px) { .tel { display: none; } .hero { grid-template-columns: 1fr; } .grade { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 16px;background:#141824;color:#fff;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+  <a href="./" style="color:#fff;text-decoration:none">&larr; Demonstrações da Loja de IA</a>
+  <span style="opacity:.75">Empresa fictícia · converse com o agente no chat</span>
+</div>
+
+  <header>
+    <div class="marca"><span class="pincel"><b style="background:#f59e0b"></b><b style="background:#ef4444"></b><b style="background:#0e9f6e"></b></span> CorViva Pinturas</div>
+    <div class="tel">Uberaba e região</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Sua casa de <span>cara nova</span>, com orçamento na hora</h1>
+      <p>Pintura interna, externa, textura e grafiato, com tinta inclusa. Conte o que quer pintar e receba o orçamento estimado agora mesmo, sem esperar visita.</p>
+      <button class="btn" id="orcar">🎨 Fazer meu orçamento</button>
+    </div>
+    <div class="paleta" aria-hidden="true">
+      <div style="background:#e9d8c4;color:#5b4636;text-shadow:none">Areia</div>
+      <div style="background:#7aa58c">Sálvia</div>
+      <div style="background:#c9643f">Terracota</div>
+      <div style="background:#2f4858">Petróleo</div>
+      <div style="background:#f2c14e;color:#5b4636;text-shadow:none">Mostarda</div>
+      <div style="background:#f5f1ea;color:#5b4636;text-shadow:none;border:1px solid #e5ded2">Off-white</div>
+    </div>
+  </section>
+
+  <section class="precos">
+    <h2>Preços por m²</h2>
+    <p>Mão de obra e tinta acrílica inclusas, 2 demãos.</p>
+    <div class="grade">
+      <div class="item"><b>Parede interna</b><span>R$ 28/m²</span></div>
+      <div class="item"><b>Teto</b><span>R$ 32/m²</span></div>
+      <div class="item"><b>Fachada e muro</b><span>R$ 35/m²</span></div>
+      <div class="item"><b>Textura / grafiato</b><span>R$ 45/m²</span></div>
+    </div>
+  </section>
+
+  <div class="aviso">Página de demonstração da Loja de IA. Empresa fictícia.</div>
+
+  <!-- CÓDIGO DA JANELINHA (vai antes do </body> no site do cliente) -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/chat.bundle.es.js';
+    const p = new URLSearchParams(location.search);
+    const base = 'https://n8n.srv2208808.hstgr.cloud';
+    const ENDERECO = (base + '/webhook/7c2d5e90-5175-4e0a-9a11-c4a7517e0004/chat');
+    createChat({
+      webhookUrl: ENDERECO,
+      mode: 'window',
+      showWelcomeScreen: false,
+      loadPreviousSession: true,
+      defaultLanguage: 'en',
+      initialMessages: ['Olá! 🎨 Sou o assistente da CorViva Pinturas.', 'Me conta o que você quer pintar (quais cômodos ou áreas, e a cidade) que eu monto um orçamento estimado na hora.'],
+      i18n: { en: { title: 'CorViva Pinturas', subtitle: 'Orçamento na hora · sem compromisso', footer: '', getStarted: 'Nova conversa', inputPlaceholder: 'Ex.: 2 quartos de 3x4 em Uberaba', closeButtonTooltip: 'Fechar' } }
+    });
+    document.getElementById('orcar').addEventListener('click', () => {
+      const janela = document.querySelector('.chat-window-wrapper .chat-window');
+      if (!janela || getComputedStyle(janela).display === 'none') document.querySelector('.chat-window-toggle')?.click();
+    });
+  </script>
+</body>
+</html>

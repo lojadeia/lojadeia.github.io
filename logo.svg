@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Loja de IA">
+  <defs>
+    <linearGradient id="ga" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ga)" d="M15 8h34a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11H31l-11.5 9.2c-1 .8-2.5.1-2.5-1.2V50h-2A11 11 0 0 1 4 39V19A11 11 0 0 1 15 8z"/>
+  <path fill="#fff" d="M32 15.5c1.4 8.4 3.6 10.6 12 12-8.4 1.4-10.6 3.6-12 12-1.4-8.4-3.6-10.6-12-12 8.4-1.4 10.6-3.6 12-12z"/>
+  <path fill="#fbbf24" d="M46 11.5c.6 3.4 1.6 4.4 5 5-3.4.6-4.4 1.6-5 5-.6-3.4-1.6-4.4-5-5 3.4-.6 4.4-1.6 5-5z"/>
+</svg>

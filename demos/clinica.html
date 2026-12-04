@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Sorriso Feliz (demonstração)</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/style.css" rel="stylesheet" />
+  <style>
+    :root { --cor: #0f766e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #1f2937; background: #f8fafc; }
+    header { background: var(--cor); color: #fff; padding: 18px 16px; }
+    header b { font-size: 1.25rem; }
+    .hero { max-width: 900px; margin: 0 auto; padding: 56px 16px; }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 12px; }
+    .hero p { font-size: 1.1rem; color: #4b5563; max-width: 560px; }
+    .cards { max-width: 900px; margin: 0 auto 80px; padding: 0 16px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; }
+    .card b { display: block; margin-bottom: 4px; }
+    .aviso { position: fixed; left: 16px; bottom: 16px; background: #111827; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: .85rem; max-width: 60%; }
+    /* cores da janelinha do chat */
+    :root {
+      --chat--color-primary: #0f766e;
+      --chat--color-primary-shade-50: #0d6b63;
+      --chat--color-primary-shade-100: #0b5f58;
+      --chat--header--background: #0f766e;
+      --chat--toggle--background: #0f766e;
+      --chat--toggle--hover--background: #0d6b63;
+      --chat--toggle--active--background: #0b5f58;
+      --chat--message--user--background: #0f766e;
+    }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 16px;background:#141824;color:#fff;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+  <a href="./" style="color:#fff;text-decoration:none">&larr; Demonstrações da Loja de IA</a>
+  <span style="opacity:.75">Empresa fictícia · converse com o agente no chat</span>
+</div>
+
+  <header><b>🦷 Clínica Sorriso Feliz</b></header>
+  <section class="hero">
+    <h1>Seu sorriso em boas mãos</h1>
+    <p>Avaliação gratuita, limpeza, clareamento e restauração. Tire dúvidas e marque seu horário agora mesmo no chat. 👉</p>
+  </section>
+  <section class="cards">
+    <div class="card"><b>Avaliação</b>Gratuita</div>
+    <div class="card"><b>Limpeza</b>R$ 150</div>
+    <div class="card"><b>Clareamento</b>a partir de R$ 600</div>
+    <div class="card"><b>Horário</b>Seg a sex 8h–18h · Sáb 8h–12h</div>
+  </section>
+  <div class="aviso">Página de demonstração da Loja de IA. Empresa fictícia.</div>
+
+  <!--
+    ESTE É O CÓDIGO QUE VAI NO SITE DO CLIENTE (antes do </body>).
+    Trocar ENDERECO pelo endereço público do n8n + /webhook/<id-do-gatilho>/chat
+  -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/chat.bundle.es.js';
+    const p = new URLSearchParams(location.search);
+    const base = 'https://n8n.srv2208808.hstgr.cloud';
+    const ENDERECO = (base + '/webhook/7c2d5e90-5175-4e0a-9a11-c4a7517e0001/chat');
+    createChat({
+      webhookUrl: ENDERECO,
+      mode: 'window',
+      showWelcomeScreen: false,
+      loadPreviousSession: true,
+      defaultLanguage: 'en',
+      initialMessages: ['Olá! 👋 Sou o atendente virtual da Clínica Sorriso Feliz.', 'Posso tirar dúvidas, informar preços ou marcar um horário. Como posso ajudar?'],
+      i18n: { en: { title: 'Clínica Sorriso Feliz', subtitle: 'Atendimento virtual · responde na hora', footer: '', getStarted: 'Nova conversa', inputPlaceholder: 'Digite sua mensagem...', closeButtonTooltip: 'Fechar' } }
+    });
+  </script>
+</body>
+</html>
+

@@ -77,6 +77,8 @@ p { margin: 0 0 1em; }
 .topo-in { display: flex; align-items: center; justify-content: space-between; height: 66px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.12rem; }
 .logo-marca { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 800; }
+.logo-img { width: 32px; height: 32px; flex: 0 0 auto; }
+.logo b { color: var(--accent-text); font-weight: 800; }
 .menu { display: flex; align-items: center; gap: 26px; font-weight: 500; }
 .menu a:not(.btn):hover, .menu a.ativo { color: var(--accent-text); }
 .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; font-size: 1.2rem; padding: 4px 11px; cursor: pointer; }

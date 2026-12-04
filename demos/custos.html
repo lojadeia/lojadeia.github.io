@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custos e Preço de Venda (demonstração)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/style.css" rel="stylesheet" />
+  <style>
+    :root {
+      --tinta: #1e1b2e; --suave: #6b6880; --roxo: #6d28d9; --roxo-esc: #5b21b6; --fundo: #f7f5fb; --borda: #e6e1f0;
+      --verde: #047857; --verde-fundo: #ecfdf5; --alerta: #b45309; --alerta-fundo: #fffbeb;
+      --chat--color-primary: #6d28d9;
+      --chat--color-primary-shade-50: #5b21b6;
+      --chat--color-primary-shade-100: #4c1d95;
+      --chat--header--background: #1e1b2e;
+      --chat--toggle--background: #6d28d9;
+      --chat--toggle--hover--background: #5b21b6;
+      --chat--toggle--active--background: #4c1d95;
+      --chat--message--user--background: #6d28d9;
+      --chat--window--width: 440px;
+      --chat--window--height: 640px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Poppins, system-ui, Arial, sans-serif; color: var(--tinta); background: var(--fundo); }
+    header { background: var(--tinta); color: #fff; }
+    .topo { max-width: 1100px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .marca { font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+    .marca i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #a78bfa, #6d28d9); display: inline-grid; place-items: center; font-style: normal; }
+    .topo small { color: #c4bfd6; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 110px; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0 0 6px; font-weight: 800; }
+    .sub { color: var(--suave); margin: 0 0 22px; max-width: 720px; line-height: 1.55; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .kpi { background: #fff; border: 1px solid var(--borda); border-radius: 16px; padding: 16px; }
+    .kpi span { display: block; color: var(--suave); font-size: .82rem; }
+    .kpi b { display: block; font-size: 1.35rem; margin-top: 4px; }
+    .kpi.lucro b { color: var(--verde); }
+    .card { background: #fff; border: 1px solid var(--borda); border-radius: 16px; padding: 18px; margin-bottom: 22px; overflow-x: auto; }
+    .card h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 620px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borda); }
+    th { color: var(--suave); font-weight: 600; font-size: .8rem; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+    .ok { background: var(--verde-fundo); color: var(--verde); }
+    .baixo { background: var(--alerta-fundo); color: var(--alerta); }
+    .perguntas { display: flex; flex-wrap: wrap; gap: 10px; }
+    .perguntas button { border: 1px solid var(--borda); background: #fff; color: var(--tinta); padding: 11px 14px; border-radius: 12px; font: 600 .9rem Poppins, sans-serif; cursor: pointer; }
+    .perguntas button:hover { border-color: var(--roxo); color: var(--roxo); }
+    .btn { border: 0; cursor: pointer; background: var(--roxo); color: #fff; padding: 14px 22px; border-radius: 12px; font: 700 1rem Poppins, sans-serif; box-shadow: 0 8px 22px rgba(109,40,217,.28); }
+    .btn:hover { background: var(--roxo-esc); }
+    .nota { color: var(--suave); font-size: .82rem; margin: 10px 0 0; }
+    .aviso { position: fixed; left: 16px; bottom: 16px; background: var(--tinta); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: .8rem; max-width: 60%; z-index: 5; }
+    .chat-header { padding: 14px 18px !important; }
+    .chat-header h1 { font-size: 1.15rem !important; line-height: 1.3 !important; margin: 0 !important; }
+    .chat-header p { font-size: .8rem !important; margin: 2px 0 0 !important; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, 1fr); } .topo small { display: none; } }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 16px;background:#141824;color:#fff;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+  <a href="./" style="color:#fff;text-decoration:none">&larr; Demonstrações da Loja de IA</a>
+  <span style="opacity:.75">Empresa fictícia · converse com o agente no chat</span>
+</div>
+
+  <header>
+    <div class="topo">
+      <div class="marca"><i>📊</i> Bella Fios Cosméticos</div>
+      <small>Painel de custos e preços · uso interno</small>
+    </div>
+  </header>
+
+  <main>
+    <h1>Quanto custa, quanto cobrar e quanto sobra</h1>
+    <p class="sub">O assistente de IA calcula o custo de cada produto (matéria-prima, embalagem, mão de obra, frete e despesas fixas), sugere o preço de venda para a margem desejada, mostra os impostos e faz o resumo de lucro do mês. As contas são feitas por fórmula, e a IA explica e simula cenários.</p>
+
+    <div class="kpis">
+      <div class="kpi"><span>Faturamento do mês</span><b>R$ 140.520,00</b></div>
+      <div class="kpi"><span>Impostos (estimativa 9,5%)</span><b>R$ 13.349,40</b></div>
+      <div class="kpi"><span>Despesas fixas</span><b>R$ 16.000,00</b></div>
+      <div class="kpi lucro"><span>Lucro líquido · 39,9%</span><b>R$ 56.109,80</b></div>
+    </div>
+
+    <div class="card">
+      <h2>Produtos</h2>
+      <table>
+        <thead>
+          <tr><th>Produto</th><th class="n">Custo total/un.</th><th class="n">Preço atual</th><th class="n">Lucro/un.</th><th class="n">Margem</th><th class="n">Vendas/mês</th><th>Situação</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Shampoo Profissional 1L</td><td class="n">R$ 17,71</td><td class="n">R$ 39,90</td><td class="n">R$ 16,80</td><td class="n">42,1%</td><td class="n">1.500</td><td><span class="tag ok">Saudável</span></td></tr>
+          <tr><td>Máscara de Hidratação 1kg</td><td class="n">R$ 24,11</td><td class="n">R$ 31,90</td><td class="n">R$ 3,48</td><td class="n">10,9%</td><td class="n">900</td><td><span class="tag baixo">Abaixo da meta de 15%</span></td></tr>
+          <tr><td>Kit Progressiva 2x1L</td><td class="n">R$ 42,91</td><td class="n">R$ 129,90</td><td class="n">R$ 69,45</td><td class="n">53,5%</td><td class="n">400</td><td><span class="tag ok">Saudável</span></td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Custo total = matéria-prima + embalagem + mão de obra + frete + parte das despesas fixas (R$ 16.000 ÷ 2.800 unidades = R$ 5,71 por unidade). Taxas de cartão/marketplace: 4%.</p>
+    </div>
+
+    <div class="card">
+      <h2>Pergunte ao assistente</h2>
+      <div class="perguntas">
+        <button data-p="Quanto custa produzir a máscara de hidratação e qual preço devo cobrar?">💰 Que preço cobrar na máscara?</button>
+        <button data-p="Faz o resumo do mês com os preços atuais">📋 Resumo do mês</button>
+        <button data-p="E se o frete subir 20%, quanto cai o lucro do mês?">🚚 E se o frete subir 20%?</button>
+        <button data-p="Se eu der 10% de desconto no shampoo, como fica o lucro do mês?">🏷️ Desconto de 10% no shampoo</button>
+        <button data-p="Quanto preciso faturar por mês para pagar todas as despesas (ponto de equilíbrio)?">⚖️ Ponto de equilíbrio</button>
+        <button data-p="Quanto vou pagar de imposto este mês e quanto isso representa por produto?">🧾 Quanto vai de imposto?</button>
+      </div>
+      <p class="nota">Ou abra o chat e pergunte do seu jeito, por exemplo: "a matéria-prima do kit subiu para R$ 28, qual o novo preço?"</p>
+      <p style="margin:14px 0 0"><button class="btn" id="abrir">📊 Abrir o assistente</button></p>
+    </div>
+  </main>
+
+  <div class="aviso">Página de demonstração da Loja de IA. Empresa e números fictícios.</div>
+
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/chat.bundle.es.js';
+    const p = new URLSearchParams(location.search);
+    const base = 'https://n8n.srv2208808.hstgr.cloud';
+    const ENDERECO = (base + '/webhook/b9633886-0b68-4a67-97dc-b1c593192705/chat');
+    createChat({
+      webhookUrl: ENDERECO,
+      mode: 'window',
+      showWelcomeScreen: false,
+      loadPreviousSession: true,
+      defaultLanguage: 'en',
+      initialMessages: ['Olá! 📊 Sou o assistente de custos e preços da Bella Fios.', 'Posso calcular o custo de cada produto, sugerir o preço de venda, mostrar os impostos e fazer o resumo de lucro do mês. O que você quer saber?'],
+      i18n: { en: { title: 'Custos e Preço de Venda', subtitle: 'Bella Fios Cosméticos (exemplo)', footer: '', getStarted: 'Nova conversa', inputPlaceholder: 'Ex.: qual preço cobrar no shampoo?', closeButtonTooltip: 'Fechar' } }
+    });
+    const abrir = () => {
+      const janela = document.querySelector('.chat-window-wrapper .chat-window');
+      if (!janela || getComputedStyle(janela).display === 'none') document.querySelector('.chat-window-toggle')?.click();
+    };
+    document.getElementById('abrir').addEventListener('click', abrir);
+    document.querySelectorAll('.perguntas button').forEach(b => b.addEventListener('click', () => {
+      abrir();
+      setTimeout(() => {
+        const campo = document.querySelector('.chat-input textarea');
+        if (!campo) return;
+        campo.value = b.dataset.p;
+        campo.dispatchEvent(new Event('input', { bubbles: true }));
+        campo.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      }, 400);
+    }));
+  </script>
+</body>
+</html>

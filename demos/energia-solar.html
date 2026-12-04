@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sol de Minas Energia (demonstração)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/style.css" rel="stylesheet" />
+  <style>
+    :root {
+      --azul: #0b2545; --azul2: #13315c; --sol: #f5a524; --sol-esc: #d98b0b; --texto: #1d2433; --suave: #5b6476; --fundo: #f7f8fb;
+      --chat--color-primary: #f5a524;
+      --chat--color-primary-shade-50: #e8991a;
+      --chat--color-primary-shade-100: #d98b0b;
+      --chat--header--background: #0b2545;
+      --chat--toggle--background: #f5a524;
+      --chat--toggle--hover--background: #e8991a;
+      --chat--toggle--active--background: #d98b0b;
+      --chat--message--user--background: #13315c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Manrope, system-ui, Arial, sans-serif; color: var(--texto); background: var(--fundo); }
+    header { background: var(--azul); }
+    .topo { max-width: 1100px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+    .marca { font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .marca i { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, #ffd27a 0 40%, var(--sol) 41% 100%); display: inline-block; box-shadow: 0 0 0 4px rgba(245,165,36,.25); }
+    .topo span { color: #c9d4e6; font-size: .9rem; }
+    .hero { background: linear-gradient(180deg, var(--azul) 0%, var(--azul2) 100%); color: #fff; }
+    .hero-in { max-width: 1100px; margin: 0 auto; padding: 40px 16px 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; margin: 0 0 16px; font-weight: 800; }
+    .hero h1 em { font-style: normal; color: var(--sol); }
+    .hero p { color: #c9d4e6; font-size: 1.08rem; line-height: 1.6; margin: 0 0 26px; max-width: 520px; }
+    .btn { display: inline-block; border: 0; cursor: pointer; background: var(--sol); color: var(--azul); padding: 15px 26px; border-radius: 12px; font: 800 1rem Manrope, sans-serif; box-shadow: 0 8px 24px rgba(245,165,36,.35); }
+    .btn:hover { background: #ffb840; }
+    .conta { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 22px; }
+    .conta b { display: block; color: #c9d4e6; font-weight: 600; font-size: .9rem; margin-bottom: 14px; }
+    .linha { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,.15); }
+    .linha:last-child { border: 0; font-weight: 800; color: var(--sol); font-size: 1.15rem; }
+    .num { max-width: 1100px; margin: -28px auto 0; padding: 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
+    .num div { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 6px 20px rgba(11,37,69,.08); }
+    .num strong { display: block; font-size: 1.7rem; color: var(--azul); }
+    .num span { color: var(--suave); font-size: .92rem; }
+    .passos { max-width: 1100px; margin: 0 auto; padding: 56px 16px 90px; }
+    .passos h2 { font-size: 1.7rem; margin: 0 0 20px; }
+    .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .passo { background: #fff; border: 1px solid #e6e9f0; border-radius: 16px; padding: 20px; }
+    .passo i { font-style: normal; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff3dc; color: var(--sol-esc); font-weight: 800; margin-bottom: 10px; }
+    .passo b { display: block; margin-bottom: 4px; }
+    .passo span { color: var(--suave); font-size: .94rem; }
+    .aviso { position: fixed; left: 16px; bottom: 16px; background: var(--azul); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: .8rem; max-width: 60%; z-index: 5; }
+    @media (max-width: 760px) {
+      .topo span { display: none; }
+      .hero-in, .num, .grade { grid-template-columns: 1fr; }
+      .num { margin-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 16px;background:#141824;color:#fff;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+  <a href="./" style="color:#fff;text-decoration:none">&larr; Demonstrações da Loja de IA</a>
+  <span style="opacity:.75">Empresa fictícia · converse com o agente no chat</span>
+</div>
+
+  <header><div class="topo"><div class="marca"><i></i> Sol de Minas Energia</div><span>Triângulo Mineiro e Alto Paranaíba</span></div></header>
+
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <h1>Sua conta de luz até <em>95% menor</em> com energia solar</h1>
+        <p>Projeto, instalação e homologação por nossa conta. Descubra em 2 minutos quanto você pode economizar, sem compromisso.</p>
+        <button class="btn" id="simular">☀️ Simular minha economia</button>
+      </div>
+      <div class="conta" aria-label="Exemplo de economia">
+        <b>Exemplo: casa com conta de R$ 500</b>
+        <div class="linha"><span>Conta hoje</span><span>R$ 500/mês</span></div>
+        <div class="linha"><span>Com energia solar</span><span>≈ R$ 45/mês</span></div>
+        <div class="linha"><span>Economia por ano</span><span>≈ R$ 5.400</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="num">
+    <div><strong>+25 anos</strong><span>de vida útil dos painéis</span></div>
+    <div><strong>3 a 5 anos</strong><span>para o sistema se pagar</span></div>
+    <div><strong>R$ 0</strong><span>visita técnica e projeto</span></div>
+  </section>
+
+  <section class="passos">
+    <h2>Como funciona</h2>
+    <div class="grade">
+      <div class="passo"><i>1</i><b>Simulação</b><span>Você conta o valor da sua conta e recebe uma estimativa de economia.</span></div>
+      <div class="passo"><i>2</i><b>Visita técnica grátis</b><span>Um especialista avalia o telhado e monta o projeto ideal.</span></div>
+      <div class="passo"><i>3</i><b>Instalação</b><span>Em 1 a 2 dias, depois da aprovação da distribuidora.</span></div>
+    </div>
+  </section>
+
+  <div class="aviso">Página de demonstração da Loja de IA. Empresa fictícia.</div>
+
+  <!-- CÓDIGO DA JANELINHA (vai antes do </body> no site do cliente) -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/chat.bundle.es.js';
+    const p = new URLSearchParams(location.search);
+    const base = 'https://n8n.srv2208808.hstgr.cloud';
+    const ENDERECO = (base + '/webhook/7c2d5e90-5175-4e0a-9a11-c4a7517e0003/chat');
+    createChat({
+      webhookUrl: ENDERECO,
+      mode: 'window',
+      showWelcomeScreen: false,
+      loadPreviousSession: true,
+      defaultLanguage: 'en',
+      initialMessages: ['Olá! ☀️ Sou o assistente da Sol de Minas Energia.', 'Em 2 minutos eu calculo quanto você pode economizar na conta de luz com energia solar. Vamos lá? É para casa, comércio ou propriedade rural?'],
+      i18n: { en: { title: 'Sol de Minas Energia', subtitle: 'Simulação de economia · grátis', footer: '', getStarted: 'Nova conversa', inputPlaceholder: 'Digite sua resposta...', closeButtonTooltip: 'Fechar' } }
+    });
+    // o botão "Simular minha economia" abre a janelinha
+    document.getElementById('simular').addEventListener('click', () => {
+      const aberto = document.querySelector('.chat-window-wrapper .chat-window');
+      if (!aberto || getComputedStyle(aberto).display === 'none') document.querySelector('.chat-window-toggle')?.click();
+    });
+  </script>
+</body>
+</html>

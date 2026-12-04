@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumo de Reuniões (demonstração)</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat@1.48.7/dist/style.css" rel="stylesheet" />
+  <style>
+    :root {
+      --chat--color-primary: #4f46e5;
+      --chat--color-primary-shade-50: #4840d6;
+      --chat--color-primary-shade-100: #4338ca;
+      --chat--header--background: #1e1b4b;
+      --chat--message--user--background: #4f46e5;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: #f5f6fb; color: #1f2937; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px; display: grid; grid-template-columns: 300px 1fr; gap: 20px; height: 100%; }
+    aside h1 { font-size: 1.4rem; margin: 6px 0 10px; }
+    aside p, aside li { color: #4b5563; line-height: 1.55; font-size: .95rem; }
+    aside ol { padding-left: 18px; }
+    .chat { height: calc(100vh - 40px); min-height: 520px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(30,27,75,.12); background: #fff; }
+    #n8n-chat { height: 100%; }
+    .aviso { margin-top: 14px; font-size: .8rem; color: #6b7280; }
+    @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; height: auto; } .chat { height: 80vh; } }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 16px;background:#141824;color:#fff;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+  <a href="./" style="color:#fff;text-decoration:none">&larr; Demonstrações da Loja de IA</a>
+  <span style="opacity:.75">Empresa fictícia · converse com o agente no chat</span>
+</div>
+
+  <div class="wrap">
+    <aside>
+      <h1>📝 Resumo de Reuniões</h1>
+      <p>Transforme qualquer reunião em resumo, decisões e tarefas com responsável e prazo.</p>
+      <ol>
+        <li>Cole o texto da reunião <b>ou</b> clique no clipe 📎 e envie o <b>áudio</b> da gravação.</li>
+        <li>Receba o resumo organizado em segundos.</li>
+        <li>Peça a mensagem pronta para mandar à equipe no WhatsApp ou e-mail.</li>
+      </ol>
+      <p class="aviso">Demonstração da Loja de IA. Aceita áudio em mp3, m4a, ogg, wav e webm (até 25 MB).</p>
+    </aside>
+    <div class="chat"><div id="n8n-chat"></div></div>
+  </div>
+
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@1.48.7/dist/chat.bundle.es.js';
+    const p = new URLSearchParams(location.search);
+    const base = 'https://n8n.srv2208808.hstgr.cloud';
+    const ENDERECO = (base + '/webhook/7c2d5e90-5175-4e0a-9a11-c4a7517e0005/chat');
+    createChat({
+      webhookUrl: ENDERECO,
+      mode: 'fullscreen',
+      target: '#n8n-chat',
+      showWelcomeScreen: false,
+      loadPreviousSession: true,
+      allowFileUploads: true,
+      allowedFilesMimeTypes: 'audio/*,video/mp4,video/webm',
+      defaultLanguage: 'en',
+      initialMessages: ['Olá! 📝 Sou o assistente de reuniões.', 'Cole aqui o texto da reunião ou envie o ÁUDIO da gravação (clipe 📎), que eu devolvo o resumo, as decisões e as tarefas.'],
+      i18n: { en: { title: 'Resumo de Reuniões', subtitle: 'Mande o texto ou o áudio da reunião', footer: '', getStarted: 'Nova conversa', inputPlaceholder: 'Cole o texto ou anexe o áudio...', closeButtonTooltip: 'Fechar' } }
+    });
+  </script>
+</body>
+</html>
