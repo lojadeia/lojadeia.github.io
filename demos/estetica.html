@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espaço Lumière Estética (demonstração)</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/style.css" rel="stylesheet" />
+  <style>
+    :root { --cor: #9d3f6b; --cor-escura: #7a2f53; --creme: #fbf6f3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #2b2027; background: var(--creme); }
+    header { background: var(--cor); color: #fff; padding: 18px 16px; }
+    header .topo { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header b { font-size: 1.3rem; letter-spacing: .3px; }
+    header span { opacity: .85; font-size: .95rem; }
+    .hero { max-width: 960px; margin: 0 auto; padding: 52px 16px 28px; }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); margin: 0 0 12px; color: var(--cor-escura); }
+    .hero p { font-size: 1.1rem; color: #5b4a53; max-width: 600px; margin: 0 0 20px; }
+    .botao { display: inline-block; background: var(--cor); color: #fff; border: 0; padding: 13px 22px; border-radius: 999px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .botao:hover { background: var(--cor-escura); }
+    h2 { max-width: 960px; margin: 28px auto 12px; padding: 0 16px; font-size: 1.3rem; color: var(--cor-escura); }
+    .cards { max-width: 960px; margin: 0 auto; padding: 0 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .card { background: #fff; border: 1px solid #eadfe3; border-radius: 14px; padding: 18px; }
+    .card b { display: block; margin-bottom: 4px; font-size: 1.02rem; }
+    .card small { color: #7b6a72; }
+    .faixa { max-width: 960px; margin: 28px auto 110px; padding: 18px; background: #fff; border-radius: 14px; border: 1px dashed var(--cor); }
+    .faixa p { margin: 4px 0; }
+    .aviso { position: fixed; left: 16px; bottom: 16px; background: #111827; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: .85rem; max-width: 60%; }
+    /* cores da janelinha do chat */
+    :root {
+      --chat--color-primary: #9d3f6b;
+      --chat--color-primary-shade-50: #8c385f;
+      --chat--color-primary-shade-100: #7a2f53;
+      --chat--header--background: #9d3f6b;
+      --chat--toggle--background: #9d3f6b;
+      --chat--toggle--hover--background: #8c385f;
+      --chat--toggle--active--background: #7a2f53;
+      --chat--message--user--background: #9d3f6b;
+    }
+  </style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:8px 16px;background:#141824;color:#fff;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif">
+  <a href="./" style="color:#fff;text-decoration:none">&larr; Demonstrações da Loja de IA</a>
+  <span style="opacity:.75">Empresa fictícia · converse com o agente no chat</span>
+</div>
+
+  <header><div class="topo"><b>✨ Espaço Lumière Estética</b><span>Estética facial e corporal · Uberlândia</span></div></header>
+  <section class="hero">
+    <h1>Sua pele bem cuidada, no seu horário</h1>
+    <p>Tire suas dúvidas sobre os procedimentos e marque sua <b>avaliação gratuita</b> agora mesmo, a qualquer hora, pelo chat.</p>
+    <button class="botao" id="abrirChat">Falar com a atendente 💬</button>
+  </section>
+
+  <h2>Procedimentos</h2>
+  <section class="cards">
+    <div class="card"><b>Avaliação estética</b>Gratuita<br><small>O primeiro passo para laser, peeling e injetáveis</small></div>
+    <div class="card"><b>Limpeza de pele profunda</b>R$ 180<br><small>1ª sessão com 15% de desconto</small></div>
+    <div class="card"><b>Drenagem linfática</b>R$ 140 a sessão<br><small>Pacote 10 sessões: R$ 1.200</small></div>
+    <div class="card"><b>Depilação a laser</b>a partir de R$ 120 por área<br><small>Com avaliação antes</small></div>
+    <div class="card"><b>Microagulhamento e peeling</b>a partir de R$ 250<br><small>Valor final na avaliação</small></div>
+    <div class="card"><b>Botox, preenchimento e bioestimulador</b>Após avaliação<br><small>Com a biomédica responsável</small></div>
+  </section>
+
+  <section class="faixa">
+    <p><b>Horário:</b> segunda a sexta, 9h às 19h · sábado, 8h às 13h</p>
+    <p><b>Pagamento:</b> Pix, débito e crédito em até 6x (pacotes em até 10x)</p>
+    <p><b>Experimente perguntar:</b> "Quanto custa a limpeza de pele?" · "Botox dói?" · "Tem horário sábado de manhã?"</p>
+  </section>
+  <div class="aviso">Página de demonstração da Loja de IA. Empresa fictícia.</div>
+
+  <!--
+    ESTE É O CÓDIGO QUE VAI NO SITE DO CLIENTE (antes do </body>).
+    Trocar ENDERECO pelo endereço público do n8n + /webhook/<id-do-gatilho>/chat
+  -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@0.27.1/dist/chat.bundle.es.js';
+    const base = 'https://n8n.srv2208808.hstgr.cloud';
+    const ENDERECO = (base + '/webhook/d97c06c7-e1bb-4d24-b11b-242b42d5aa92/chat');
+    createChat({
+      webhookUrl: ENDERECO,
+      mode: 'window',
+      showWelcomeScreen: false,
+      loadPreviousSession: true,
+      defaultLanguage: 'en',
+      initialMessages: ['Olá! 💜 Sou a atendente virtual do Espaço Lumière Estética.', 'Posso tirar dúvidas dos procedimentos, informar valores ou marcar sua avaliação gratuita. Como posso ajudar?'],
+      i18n: { en: { title: 'Espaço Lumière Estética', subtitle: 'Atendimento virtual · responde na hora', footer: '', getStarted: 'Nova conversa', inputPlaceholder: 'Digite sua mensagem...', closeButtonTooltip: 'Fechar' } }
+    });
+    document.getElementById('abrirChat').addEventListener('click', () => {
+      const t = document.querySelector('.chat-window-toggle');
+      if (t) t.click();
+    });
+  </script>
+</body>
+</html>
