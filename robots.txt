@@ -1,0 +1,5 @@
+# Tudo liberado de propósito: as demonstrações usam noindex e o Google precisa abrir a página para ver isso.
+User-agent: *
+Allow: /
+
+Sitemap: https://alojadeia.com.br/sitemap.xml
